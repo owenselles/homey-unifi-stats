@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Upload now"
+  },
+  "units": {
+    "en": "Mbit/s"
+  },
+  "decimals": 1,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/upload.svg",
+  "insights": true
+}

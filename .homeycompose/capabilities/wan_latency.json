@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Latency"
+  },
+  "units": {
+    "en": "ms"
+  },
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/latency.svg",
+  "insights": true
+}

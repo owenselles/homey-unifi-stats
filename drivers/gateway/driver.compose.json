@@ -1,0 +1,128 @@
+{
+  "name": {
+    "en": "UniFi Gateway"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "wan_download",
+    "wan_upload",
+    "alarm_generic",
+    "wan_latency",
+    "data_today_down",
+    "data_today_up",
+    "clients_wifi",
+    "clients_wired",
+    "speedtest_download",
+    "speedtest_upload"
+  ],
+  "capabilitiesOptions": {
+    "alarm_generic": {
+      "title": {
+        "en": "Internet offline"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "credentials"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Connection"
+      },
+      "children": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "Address"
+          },
+          "value": "192.168.1.1",
+          "hint": {
+            "en": "IP address of your UniFi console or controller."
+          }
+        },
+        {
+          "id": "port",
+          "type": "number",
+          "label": {
+            "en": "Port"
+          },
+          "value": 443,
+          "min": 1,
+          "max": 65535,
+          "hint": {
+            "en": "443 for UniFi OS consoles, 8443 for a self-hosted Network Application."
+          }
+        },
+        {
+          "id": "username",
+          "type": "text",
+          "label": {
+            "en": "Username"
+          },
+          "value": ""
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": {
+            "en": "Password"
+          },
+          "value": ""
+        },
+        {
+          "id": "site",
+          "type": "text",
+          "label": {
+            "en": "Site"
+          },
+          "value": "default"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Polling"
+      },
+      "children": [
+        {
+          "id": "interval",
+          "type": "number",
+          "label": {
+            "en": "Update every (seconds)"
+          },
+          "value": 30,
+          "min": 10,
+          "max": 3600
+        }
+      ]
+    }
+  ]
+}

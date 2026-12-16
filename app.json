@@ -1,0 +1,579 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.owenselles.unifistats",
+  "version": "1.1.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "UniFi Network Stats"
+  },
+  "description": {
+    "en": "Live internet speed, clients and WAN status from your UniFi gateway"
+  },
+  "category": [
+    "internet"
+  ],
+  "permissions": [],
+  "brandColor": "#006FFF",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Owen Selles",
+    "email": "owenselles@icloud.com"
+  },
+  "license": "MIT",
+  "tags": {
+    "en": [
+      "unifi",
+      "ubiquiti",
+      "network",
+      "internet",
+      "speed",
+      "bandwidth",
+      "wan"
+    ]
+  },
+  "support": "mailto:owenselles@icloud.com",
+  "flow": {
+    "triggers": [
+      {
+        "id": "internet_offline_for",
+        "title": {
+          "en": "Internet has been offline for a while"
+        },
+        "titleFormatted": {
+          "en": "Internet has been offline for [[minutes]] minutes"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=gateway"
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "min": 1,
+            "max": 1440,
+            "step": 1,
+            "placeholder": {
+              "en": "Minutes"
+            }
+          }
+        ]
+      },
+      {
+        "id": "download_above",
+        "title": {
+          "en": "Download rose above a speed"
+        },
+        "titleFormatted": {
+          "en": "Download rose above [[mbit]] Mbit/s"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=gateway"
+          },
+          {
+            "type": "number",
+            "name": "mbit",
+            "min": 0,
+            "max": 10000,
+            "step": 1,
+            "placeholder": {
+              "en": "Mbit/s"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "download",
+            "type": "number",
+            "title": {
+              "en": "Download Mbit/s"
+            },
+            "example": 120
+          }
+        ]
+      },
+      {
+        "id": "speedtest_completed",
+        "title": {
+          "en": "A speed test finished"
+        },
+        "tokens": [
+          {
+            "name": "download",
+            "type": "number",
+            "title": {
+              "en": "Download Mbit/s"
+            },
+            "example": 190
+          },
+          {
+            "name": "upload",
+            "type": "number",
+            "title": {
+              "en": "Upload Mbit/s"
+            },
+            "example": 60
+          },
+          {
+            "name": "latency",
+            "type": "number",
+            "title": {
+              "en": "Latency ms"
+            },
+            "example": 12
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=gateway"
+          }
+        ]
+      },
+      {
+        "id": "new_client",
+        "title": {
+          "en": "A new device joined the network"
+        },
+        "hint": {
+          "en": "Fires once for every device that was never seen on your network before."
+        },
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Name"
+            },
+            "example": "iPhone"
+          },
+          {
+            "name": "mac",
+            "type": "string",
+            "title": {
+              "en": "MAC address"
+            },
+            "example": "aa:bb:cc:dd:ee:ff"
+          },
+          {
+            "name": "ip",
+            "type": "string",
+            "title": {
+              "en": "IP address"
+            },
+            "example": "192.168.1.50"
+          },
+          {
+            "name": "network",
+            "type": "string",
+            "title": {
+              "en": "Network"
+            },
+            "example": "Home"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=gateway"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "download_is_above",
+        "title": {
+          "en": "Download is !{{above|below}} a speed"
+        },
+        "titleFormatted": {
+          "en": "Download is !{{above|below}} [[mbit]] Mbit/s"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=gateway"
+          },
+          {
+            "type": "number",
+            "name": "mbit",
+            "min": 0,
+            "max": 10000,
+            "step": 1,
+            "placeholder": {
+              "en": "Mbit/s"
+            }
+          }
+        ]
+      },
+      {
+        "id": "wlan_is_enabled",
+        "title": {
+          "en": "WiFi network is !{{on|off}}"
+        },
+        "titleFormatted": {
+          "en": "WiFi network [[wlan]] is !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=gateway"
+          },
+          {
+            "type": "autocomplete",
+            "name": "wlan",
+            "placeholder": {
+              "en": "WiFi network"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_wlan",
+        "title": {
+          "en": "Turn a WiFi network on or off"
+        },
+        "titleFormatted": {
+          "en": "Turn WiFi network [[wlan]] [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=gateway"
+          },
+          {
+            "type": "autocomplete",
+            "name": "wlan",
+            "placeholder": {
+              "en": "WiFi network"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "run_speedtest",
+        "title": {
+          "en": "Run a speed test"
+        },
+        "hint": {
+          "en": "Starts the gateway's own speed test. Results arrive after about a minute."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=gateway"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "UniFi Gateway"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "wan_download",
+        "wan_upload",
+        "alarm_generic",
+        "wan_latency",
+        "data_today_down",
+        "data_today_up",
+        "clients_wifi",
+        "clients_wired",
+        "speedtest_download",
+        "speedtest_upload"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Internet offline"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/gateway/assets/images/small.png",
+        "large": "/drivers/gateway/assets/images/large.png",
+        "xlarge": "/drivers/gateway/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "credentials"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "label": {
+                "en": "Address"
+              },
+              "value": "192.168.1.1",
+              "hint": {
+                "en": "IP address of your UniFi console or controller."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "label": {
+                "en": "Port"
+              },
+              "value": 443,
+              "min": 1,
+              "max": 65535,
+              "hint": {
+                "en": "443 for UniFi OS consoles, 8443 for a self-hosted Network Application."
+              }
+            },
+            {
+              "id": "username",
+              "type": "text",
+              "label": {
+                "en": "Username"
+              },
+              "value": ""
+            },
+            {
+              "id": "password",
+              "type": "password",
+              "label": {
+                "en": "Password"
+              },
+              "value": ""
+            },
+            {
+              "id": "site",
+              "type": "text",
+              "label": {
+                "en": "Site"
+              },
+              "value": "default"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Polling"
+          },
+          "children": [
+            {
+              "id": "interval",
+              "type": "number",
+              "label": {
+                "en": "Update every (seconds)"
+              },
+              "value": 30,
+              "min": 10,
+              "max": 3600
+            }
+          ]
+        }
+      ],
+      "id": "gateway"
+    }
+  ],
+  "capabilities": {
+    "clients_wifi": {
+      "type": "number",
+      "title": {
+        "en": "WiFi clients"
+      },
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/wifi.svg",
+      "insights": true
+    },
+    "clients_wired": {
+      "type": "number",
+      "title": {
+        "en": "Wired clients"
+      },
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/wired.svg",
+      "insights": true
+    },
+    "data_today_down": {
+      "type": "number",
+      "title": {
+        "en": "Downloaded today"
+      },
+      "units": {
+        "en": "GB"
+      },
+      "decimals": 2,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/download.svg",
+      "insights": true
+    },
+    "data_today_up": {
+      "type": "number",
+      "title": {
+        "en": "Uploaded today"
+      },
+      "units": {
+        "en": "GB"
+      },
+      "decimals": 2,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/upload.svg",
+      "insights": true
+    },
+    "speedtest_download": {
+      "type": "number",
+      "title": {
+        "en": "Speed test download"
+      },
+      "units": {
+        "en": "Mbit/s"
+      },
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/download.svg",
+      "insights": true
+    },
+    "speedtest_upload": {
+      "type": "number",
+      "title": {
+        "en": "Speed test upload"
+      },
+      "units": {
+        "en": "Mbit/s"
+      },
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/upload.svg",
+      "insights": true
+    },
+    "wan_download": {
+      "type": "number",
+      "title": {
+        "en": "Download now"
+      },
+      "units": {
+        "en": "Mbit/s"
+      },
+      "decimals": 1,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/download.svg",
+      "insights": true
+    },
+    "wan_latency": {
+      "type": "number",
+      "title": {
+        "en": "Latency"
+      },
+      "units": {
+        "en": "ms"
+      },
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/latency.svg",
+      "insights": true
+    },
+    "wan_upload": {
+      "type": "number",
+      "title": {
+        "en": "Upload now"
+      },
+      "units": {
+        "en": "Mbit/s"
+      },
+      "decimals": 1,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/upload.svg",
+      "insights": true
+    }
+  }
+}

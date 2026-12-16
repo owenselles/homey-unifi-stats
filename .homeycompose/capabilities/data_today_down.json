@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Downloaded today"
+  },
+  "units": {
+    "en": "GB"
+  },
+  "decimals": 2,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/download.svg",
+  "insights": true
+}

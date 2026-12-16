@@ -1,0 +1,14 @@
+{
+  "pair": {
+    "title": "Connect to UniFi",
+    "subtitle": "Log in with a local UniFi account.",
+    "host": "Address of your UniFi console",
+    "port": "Port",
+    "username": "Username",
+    "password": "Password",
+    "site": "Site",
+    "hint": "Create a local admin account without two-factor authentication in UniFi (Admins & Users). Use port 443 for UniFi OS consoles such as UniFi Express, Cloud Gateway and Dream Machine, or 8443 for a self-hosted Network Application.",
+    "connect": "Connect",
+    "missing": "Fill in the address, username and password."
+  }
+}

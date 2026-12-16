@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Speed test download"
+  },
+  "units": {
+    "en": "Mbit/s"
+  },
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/download.svg",
+  "insights": true
+}
