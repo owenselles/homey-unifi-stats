@@ -2,66 +2,248 @@
   "triggers": [
     {
       "id": "internet_offline_for",
-      "title": { "en": "Internet has been offline for a while" },
-      "titleFormatted": { "en": "Internet has been offline for [[minutes]] minutes" },
-      "args": [ { "type": "number", "name": "minutes", "min": 1, "max": 1440, "step": 1, "placeholder": { "en": "Minutes" } } ]
+      "title": {
+        "en": "Internet has been offline for a while",
+        "nl": "Internet is een tijd offline"
+      },
+      "titleFormatted": {
+        "en": "Internet has been offline for [[minutes]] minutes",
+        "nl": "Internet is [[minutes]] minuten offline"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "minutes",
+          "min": 1,
+          "max": 1440,
+          "step": 1,
+          "placeholder": {
+            "en": "Minutes",
+            "nl": "Minuten"
+          }
+        }
+      ]
     },
     {
       "id": "download_above",
-      "title": { "en": "Download rose above a speed" },
-      "titleFormatted": { "en": "Download rose above [[mbit]] Mbit/s" },
-      "args": [ { "type": "number", "name": "mbit", "min": 0, "max": 10000, "step": 1, "placeholder": { "en": "Mbit/s" } } ],
-      "tokens": [ { "name": "download", "type": "number", "title": { "en": "Download Mbit/s" }, "example": 120 } ]
+      "title": {
+        "en": "Download rose above a speed",
+        "nl": "Download steeg boven een snelheid"
+      },
+      "titleFormatted": {
+        "en": "Download rose above [[mbit]] Mbit/s",
+        "nl": "Download steeg boven [[mbit]] Mbit/s"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "mbit",
+          "min": 0,
+          "max": 10000,
+          "step": 1,
+          "placeholder": {
+            "en": "Mbit/s",
+            "nl": "Mbit/s"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "download",
+          "type": "number",
+          "title": {
+            "en": "Download Mbit/s",
+            "nl": "Download Mbit/s"
+          },
+          "example": 120
+        }
+      ]
     },
     {
       "id": "speedtest_completed",
-      "title": { "en": "A speed test finished" },
+      "title": {
+        "en": "A speed test finished",
+        "nl": "Een snelheidstest is klaar"
+      },
       "tokens": [
-        { "name": "download", "type": "number", "title": { "en": "Download Mbit/s" }, "example": 190 },
-        { "name": "upload", "type": "number", "title": { "en": "Upload Mbit/s" }, "example": 60 },
-        { "name": "latency", "type": "number", "title": { "en": "Latency ms" }, "example": 12 }
+        {
+          "name": "download",
+          "type": "number",
+          "title": {
+            "en": "Download Mbit/s",
+            "nl": "Download Mbit/s"
+          },
+          "example": 190
+        },
+        {
+          "name": "upload",
+          "type": "number",
+          "title": {
+            "en": "Upload Mbit/s",
+            "nl": "Upload Mbit/s"
+          },
+          "example": 60
+        },
+        {
+          "name": "latency",
+          "type": "number",
+          "title": {
+            "en": "Latency ms",
+            "nl": "Vertraging ms"
+          },
+          "example": 12
+        }
       ]
     },
     {
       "id": "new_client",
-      "title": { "en": "A new device joined the network" },
-      "hint": { "en": "Fires once for every device that was never seen on your network before." },
+      "title": {
+        "en": "A new device joined the network",
+        "nl": "Een nieuw apparaat kwam op het netwerk"
+      },
+      "hint": {
+        "en": "Fires once for every device that was never seen on your network before.",
+        "nl": "Gaat één keer af voor elk apparaat dat nog nooit eerder op je netwerk is gezien."
+      },
       "tokens": [
-        { "name": "name", "type": "string", "title": { "en": "Name" }, "example": "iPhone" },
-        { "name": "mac", "type": "string", "title": { "en": "MAC address" }, "example": "aa:bb:cc:dd:ee:ff" },
-        { "name": "ip", "type": "string", "title": { "en": "IP address" }, "example": "192.168.1.50" },
-        { "name": "network", "type": "string", "title": { "en": "Network" }, "example": "Home" }
+        {
+          "name": "name",
+          "type": "string",
+          "title": {
+            "en": "Name",
+            "nl": "Naam"
+          },
+          "example": "iPhone"
+        },
+        {
+          "name": "mac",
+          "type": "string",
+          "title": {
+            "en": "MAC address",
+            "nl": "MAC-adres"
+          },
+          "example": "aa:bb:cc:dd:ee:ff"
+        },
+        {
+          "name": "ip",
+          "type": "string",
+          "title": {
+            "en": "IP address",
+            "nl": "IP-adres"
+          },
+          "example": "192.168.1.50"
+        },
+        {
+          "name": "network",
+          "type": "string",
+          "title": {
+            "en": "Network",
+            "nl": "Netwerk"
+          },
+          "example": "Home"
+        }
       ]
     }
   ],
   "conditions": [
     {
       "id": "download_is_above",
-      "title": { "en": "Download is !{{above|below}} a speed" },
-      "titleFormatted": { "en": "Download is !{{above|below}} [[mbit]] Mbit/s" },
-      "args": [ { "type": "number", "name": "mbit", "min": 0, "max": 10000, "step": 1, "placeholder": { "en": "Mbit/s" } } ]
+      "title": {
+        "en": "Download is !{{above|below}} a speed",
+        "nl": "Download is !{{boven|onder}} een snelheid"
+      },
+      "titleFormatted": {
+        "en": "Download is !{{above|below}} [[mbit]] Mbit/s",
+        "nl": "Download is !{{boven|onder}} [[mbit]] Mbit/s"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "mbit",
+          "min": 0,
+          "max": 10000,
+          "step": 1,
+          "placeholder": {
+            "en": "Mbit/s",
+            "nl": "Mbit/s"
+          }
+        }
+      ]
     },
     {
       "id": "wlan_is_enabled",
-      "title": { "en": "WiFi network is !{{on|off}}" },
-      "titleFormatted": { "en": "WiFi network [[wlan]] is !{{on|off}}" },
-      "args": [ { "type": "autocomplete", "name": "wlan", "placeholder": { "en": "WiFi network" } } ]
+      "title": {
+        "en": "WiFi network is !{{on|off}}",
+        "nl": "Wifinetwerk staat !{{aan|uit}}"
+      },
+      "titleFormatted": {
+        "en": "WiFi network [[wlan]] is !{{on|off}}",
+        "nl": "Wifinetwerk [[wlan]] staat !{{aan|uit}}"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "wlan",
+          "placeholder": {
+            "en": "WiFi network",
+            "nl": "Wifinetwerk"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
       "id": "set_wlan",
-      "title": { "en": "Turn a WiFi network on or off" },
-      "titleFormatted": { "en": "Turn WiFi network [[wlan]] [[state]]" },
+      "title": {
+        "en": "Turn a WiFi network on or off",
+        "nl": "Zet een wifinetwerk aan of uit"
+      },
+      "titleFormatted": {
+        "en": "Turn WiFi network [[wlan]] [[state]]",
+        "nl": "Zet wifinetwerk [[wlan]] [[state]]"
+      },
       "args": [
-        { "type": "autocomplete", "name": "wlan", "placeholder": { "en": "WiFi network" } },
-        { "type": "dropdown", "name": "state", "values": [ { "id": "on", "title": { "en": "on" } }, { "id": "off", "title": { "en": "off" } } ] }
+        {
+          "type": "autocomplete",
+          "name": "wlan",
+          "placeholder": {
+            "en": "WiFi network",
+            "nl": "Wifinetwerk"
+          }
+        },
+        {
+          "type": "dropdown",
+          "name": "state",
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "on",
+                "nl": "aan"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "off",
+                "nl": "uit"
+              }
+            }
+          ]
+        }
       ]
     },
     {
       "id": "run_speedtest",
-      "title": { "en": "Run a speed test" },
-      "hint": { "en": "Starts the gateway's own speed test. Results arrive after about a minute." }
+      "title": {
+        "en": "Run a speed test",
+        "nl": "Voer een snelheidstest uit"
+      },
+      "hint": {
+        "en": "Starts the gateway's own speed test. Results arrive after about a minute.",
+        "nl": "Start de eigen snelheidstest van de gateway. De resultaten komen na ongeveer een minuut."
+      }
     }
   ]
 }

@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "WiFi clients"
+    "en": "WiFi clients",
+    "nl": "Wifi-apparaten"
   },
   "decimals": 0,
   "min": 0,

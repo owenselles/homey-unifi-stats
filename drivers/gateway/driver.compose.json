@@ -1,6 +1,7 @@
 {
   "name": {
-    "en": "UniFi Gateway"
+    "en": "UniFi Gateway",
+    "nl": "UniFi-gateway"
   },
   "class": "sensor",
   "capabilities": [
@@ -18,7 +19,8 @@
   "capabilitiesOptions": {
     "alarm_generic": {
       "title": {
-        "en": "Internet offline"
+        "en": "Internet offline",
+        "nl": "Internet offline"
       }
     }
   },
@@ -53,38 +55,44 @@
     {
       "type": "group",
       "label": {
-        "en": "Connection"
+        "en": "Connection",
+        "nl": "Verbinding"
       },
       "children": [
         {
           "id": "host",
           "type": "text",
           "label": {
-            "en": "Address"
+            "en": "Address",
+            "nl": "Adres"
           },
           "value": "192.168.1.1",
           "hint": {
-            "en": "IP address of your UniFi console or controller."
+            "en": "IP address of your UniFi console or controller.",
+            "nl": "IP-adres van je UniFi-console of controller."
           }
         },
         {
           "id": "port",
           "type": "number",
           "label": {
-            "en": "Port"
+            "en": "Port",
+            "nl": "Poort"
           },
           "value": 443,
           "min": 1,
           "max": 65535,
           "hint": {
-            "en": "443 for UniFi OS consoles, 8443 for a self-hosted Network Application."
+            "en": "443 for UniFi OS consoles, 8443 for a self-hosted Network Application.",
+            "nl": "443 voor UniFi OS-consoles, 8443 voor een zelf gehoste Network Application."
           }
         },
         {
           "id": "username",
           "type": "text",
           "label": {
-            "en": "Username"
+            "en": "Username",
+            "nl": "Gebruikersnaam"
           },
           "value": ""
         },
@@ -92,7 +100,8 @@
           "id": "password",
           "type": "password",
           "label": {
-            "en": "Password"
+            "en": "Password",
+            "nl": "Wachtwoord"
           },
           "value": ""
         },
@@ -100,7 +109,8 @@
           "id": "site",
           "type": "text",
           "label": {
-            "en": "Site"
+            "en": "Site",
+            "nl": "Site"
           },
           "value": "default"
         }
@@ -109,14 +119,16 @@
     {
       "type": "group",
       "label": {
-        "en": "Polling"
+        "en": "Polling",
+        "nl": "Ophalen"
       },
       "children": [
         {
           "id": "interval",
           "type": "number",
           "label": {
-            "en": "Update every (seconds)"
+            "en": "Update every (seconds)",
+            "nl": "Vernieuwen elke (seconden)"
           },
           "value": 30,
           "min": 10,

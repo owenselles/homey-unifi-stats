@@ -1,12 +1,3 @@
-See how your internet is doing, right on your Homey dashboard.
+See at a glance how your internet is doing. UniFi Network Stats reads your UniFi console or self-hosted UniFi Network Application and shows your download and upload speed, today's data use, latency, connected devices and the latest speed test, so you can put them on a dashboard and act on them in Flows, for example when the internet drops or a new device joins your network.
 
-UniFi Network Stats connects to your UniFi console (UniFi Express, Cloud Gateway, Dream Machine, Dream Router) or a self-hosted UniFi Network Application and shows:
-
-- Download and upload speed right now
-- Data downloaded and uploaded today
-- Internet online or offline, with a Flow when it drops
-- Latency
-- Number of WiFi and wired clients
-- Results of the gateway's latest speed test
-
-Use a local UniFi account without two-factor authentication. Everything stays on your own network.
+The Guest Wi-Fi widget shows a QR code for your guest network that visitors scan with their camera, taken straight from your UniFi settings, so it stays right when you change the password. Everything runs locally with a local UniFi account; nothing leaves your network.

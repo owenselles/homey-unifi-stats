@@ -1,10 +1,12 @@
 {
   "type": "number",
   "title": {
-    "en": "Uploaded today"
+    "en": "Uploaded today",
+    "nl": "Vandaag geüpload"
   },
   "units": {
-    "en": "GB"
+    "en": "GB",
+    "nl": "GB"
   },
   "decimals": 2,
   "min": 0,

@@ -1,0 +1,3 @@
+Zie in één oogopslag hoe je internet ervoor staat. UniFi Network Stats leest je UniFi-console of zelf gehoste UniFi Network Application uit en toont je download- en uploadsnelheid, het dataverbruik van vandaag, de vertraging, verbonden apparaten en de laatste snelheidstest, zodat je ze op een dashboard zet en er in Flows op reageert, bijvoorbeeld als het internet wegvalt of er een nieuw apparaat op je netwerk komt.
+
+De widget Wifi voor gasten toont een QR-code voor je gastennetwerk die bezoekers met hun camera scannen, rechtstreeks uit je UniFi-instellingen, zodat hij klopt als je het wachtwoord verandert. Alles draait lokaal met een lokaal UniFi-account; er verlaat niets je netwerk.

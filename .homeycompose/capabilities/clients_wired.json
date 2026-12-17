@@ -1,7 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "Wired clients"
+    "en": "Wired clients",
+    "nl": "Bekabelde apparaten"
   },
   "decimals": 0,
   "min": 0,

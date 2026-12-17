@@ -7,10 +7,12 @@
     "local"
   ],
   "name": {
-    "en": "UniFi Network Stats"
+    "en": "UniFi Network Stats",
+    "nl": "UniFi Network Stats"
   },
   "description": {
-    "en": "Live internet speed, clients and WAN status from your UniFi gateway"
+    "en": "Your internet speed, data use and outages, live on your dashboard",
+    "nl": "Je internetsnelheid, dataverbruik en storingen, live op je dashboard"
   },
   "category": [
     "internet"
@@ -35,8 +37,24 @@
       "internet",
       "speed",
       "bandwidth",
-      "wan"
+      "wan",
+      "wifi",
+      "guest network"
+    ],
+    "nl": [
+      "unifi",
+      "ubiquiti",
+      "netwerk",
+      "internet",
+      "snelheid",
+      "bandbreedte",
+      "wifi",
+      "gastennetwerk"
     ]
   },
-  "support": "mailto:owenselles@icloud.com"
+  "support": "mailto:owenselles@icloud.com",
+  "source": "https://github.com/owenselles/homey-unifi-stats",
+  "bugs": {
+    "url": "https://github.com/owenselles/homey-unifi-stats/issues"
+  }
 }

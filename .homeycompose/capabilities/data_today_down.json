@@ -1,10 +1,12 @@
 {
   "type": "number",
   "title": {
-    "en": "Downloaded today"
+    "en": "Downloaded today",
+    "nl": "Vandaag gedownload"
   },
   "units": {
-    "en": "GB"
+    "en": "GB",
+    "nl": "GB"
   },
   "decimals": 2,
   "min": 0,

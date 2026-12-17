@@ -1,10 +1,12 @@
 {
   "type": "number",
   "title": {
-    "en": "Speed test upload"
+    "en": "Speed test upload",
+    "nl": "Snelheidstest upload"
   },
   "units": {
-    "en": "Mbit/s"
+    "en": "Mbit/s",
+    "nl": "Mbit/s"
   },
   "decimals": 0,
   "min": 0,

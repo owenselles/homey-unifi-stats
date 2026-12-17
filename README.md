@@ -35,7 +35,7 @@ Works with UniFi OS consoles (UniFi Express, Express 7, Cloud Gateway, Dream Mac
 
 ## Install
 
-This app is not in the Homey App Store. Install it with the [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started):
+Install it from the Homey App Store, or with the [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started):
 
 ```bash
 npm install -g homey

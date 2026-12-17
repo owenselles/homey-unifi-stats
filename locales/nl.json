@@ -1,0 +1,14 @@
+{
+  "pair": {
+    "title": "Verbinden met UniFi",
+    "subtitle": "Log in met een lokaal UniFi-account.",
+    "host": "Adres van je UniFi-console",
+    "port": "Poort",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "site": "Site",
+    "hint": "Maak in UniFi (Admins & Users) een lokaal beheerdersaccount zonder tweestapsverificatie. Gebruik poort 443 voor UniFi OS-consoles zoals UniFi Express, Cloud Gateway en Dream Machine, of 8443 voor een zelf gehoste Network Application.",
+    "connect": "Verbinden",
+    "missing": "Vul het adres, de gebruikersnaam en het wachtwoord in."
+  }
+}

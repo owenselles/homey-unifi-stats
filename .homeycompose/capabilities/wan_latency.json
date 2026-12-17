@@ -1,10 +1,12 @@
 {
   "type": "number",
   "title": {
-    "en": "Latency"
+    "en": "Latency",
+    "nl": "Vertraging"
   },
   "units": {
-    "en": "ms"
+    "en": "ms",
+    "nl": "ms"
   },
   "decimals": 0,
   "min": 0,
