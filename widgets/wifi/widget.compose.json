@@ -1,0 +1,28 @@
+{
+  "name": { "en": "Guest Wi-Fi", "nl": "Wifi voor gasten" },
+  "height": 96,
+  "transparent": true,
+  "settings": [
+    {
+      "id": "network",
+      "type": "autocomplete",
+      "title": { "en": "Network", "nl": "Netwerk" },
+      "hint": { "en": "Empty: the guest network, else the first network that's on.", "nl": "Leeg: het gastennetwerk, anders het eerste netwerk dat aan staat." }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "title": { "en": "Title", "nl": "Titel" },
+      "value": ""
+    },
+    {
+      "id": "showPassword",
+      "type": "checkbox",
+      "title": { "en": "Show the password", "nl": "Wachtwoord tonen" },
+      "value": false
+    }
+  ],
+  "api": {
+    "getJoin": { "method": "GET", "path": "/" }
+  }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* Same look as Widgetkeeper's tiles (MIT, Thomas René Sidor): Homey tokens, dark tiles with a 1px rim, 14px bold. */
+    :root {
+      --tile: var(--homey-background-color, #FFFFFF);
+      --text: var(--homey-text-color, #1A1B21);
+      --muted: var(--homey-text-color-light, #6D6E76);
+      --blue: var(--homey-color-blue, #2F8DF6);
+      --fs: var(--homey-font-size-small, 14px); --lh: var(--homey-line-height-small, 20px);
+      --bold: var(--homey-font-weight-bold, 700);
+      --radius: 10px;
+    }
+    .homey-dark-mode { --tile: #181920; --text: #EDEEF0; --muted: #9C9DA5; }
+    html { font-family: Roboto, -apple-system, system-ui, sans-serif; }
+    html, body { margin: 0; background: transparent !important; }
+    * { box-sizing: border-box; }
+    .tile {
+      position: relative; background: var(--tile); color: var(--text); border-radius: var(--radius); padding: 10px;
+      display: flex; align-items: center; gap: 12px; height: 96px; cursor: pointer; overflow: hidden;
+      user-select: none; -webkit-user-select: none;
+    }
+    .homey-dark-mode .tile::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), inset 0 0 0 1px rgb(255 255 255 / .03);
+    }
+    :root:not(.homey-dark-mode) .tile { box-shadow: 0 1px 5px rgb(0 0 0 / .15); }
+    /* The code always on white, so every camera reads it. */
+    .qr { flex-shrink: 0; width: 76px; height: 76px; background: #fff; border-radius: 6px; padding: 4px; display: grid; place-items: center; }
+    .qr svg { width: 100%; height: 100%; display: block; }
+    .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .line { font-size: var(--fs); line-height: var(--lh); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b { font-weight: var(--bold); }
+    .muted { color: var(--muted); }
+    .icon { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -5px; margin-right: 4px; }
+    /* Tapped: the code large, for a phone further away. */
+    .big { flex-direction: column; justify-content: center; height: var(--h, 340px); gap: 10px; }
+    .big .qr { width: min(260px, 100%); height: auto; aspect-ratio: 1; padding: 10px; border-radius: 10px; }
+    .big .text { flex: 0; align-items: center; text-align: center; }
+    .off .qr { opacity: .3; }
+  </style>
+</head>
+<body class="homey-widget-full">
+  <div class="tile" id="tile">
+    <div class="qr" id="qr"></div>
+    <div class="text">
+      <div class="line b"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></svg><span id="title"></span></div>
+      <div class="line b" id="ssid">...</div>
+      <div class="line muted" id="hint"></div>
+    </div>
+  </div>
+  <script src="qrcode.js"></script>
+  <script>
+    const NL = !/^en/i.test(document.documentElement.lang || '');
+    const T = NL
+      ? { title: 'Wifi voor gasten', scan: 'Scan met je camera', tap: 'Tik om te vergroten', pw: 'Wachtwoord', none: 'Geen netwerk gevonden', off: 'Netwerk staat uit', open: 'Open netwerk' }
+      : { title: 'Guest Wi-Fi', scan: 'Scan with your camera', tap: 'Tap to enlarge', pw: 'Password', none: 'No network found', off: 'Network is off', open: 'Open network' };
+    const $ = (id) => document.getElementById(id);
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    // The Wi-Fi QR format: backslash, ; , : and " escaped.
+    const esc = (s) => String(s).replace(/([\\;,:"])/g, '\\$1');
+    function payload(w) {
+      return 'WIFI:T:' + w.security + ';S:' + esc(w.ssid) + ';' + (w.security === 'nopass' ? '' : 'P:' + esc(w.passphrase) + ';') + (w.hidden ? 'H:true;' : '') + ';';
+    }
+    function draw(text) {
+      const q = qrcode(0, 'M');
+      q.addData(text);
+      q.make();
+      const n = q.getModuleCount();
+      let d = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+      $('qr').innerHTML = '<svg viewBox="-1 -1 ' + (n + 2) + ' ' + (n + 2) + '" shape-rendering="crispEdges"><path fill="#000" d="' + d + '"/></svg>';
+    }
+    let st = {}, data = null, big = false, timer = null;
+    function render() {
+      $('title').textContent = st.title || T.title;
+      const tile = $('tile');
+      tile.classList.toggle('big', big);
+      if (!data || !data.ssid) { $('ssid').textContent = T.none; $('hint').textContent = ''; $('qr').innerHTML = ''; return; }
+      tile.classList.toggle('off', data.enabled === false);
+      $('ssid').textContent = data.ssid;
+      $('hint').textContent = data.enabled === false ? T.off
+        : st.showPassword && data.passphrase ? T.pw + ': ' + data.passphrase
+        : big ? T.scan : data.security === 'nopass' ? T.open : T.scan;
+      draw(payload(data));
+    }
+    window.__render = (s, d, b) => { st = s || {}; data = d; big = !!b; render(); }; // for the preview
+    function onHomeyReady(Homey) {
+      st = (Homey.getSettings && Homey.getSettings()) || {};
+      const net = st.network && st.network.id ? st.network.id : '';
+      const load = () => Homey.api('GET', '/?network=' + encodeURIComponent(net), {}).then((d) => { data = d; render(); }).catch(() => { data = null; render(); });
+      const size = (b) => {
+        big = b;
+        clearTimeout(timer);
+        if (b) timer = setTimeout(() => size(false), 60000);
+        render();
+        Homey.setHeight(b ? 340 : 96);
+      };
+      $('tile').addEventListener('click', () => size(!big));
+      load();
+      setInterval(load, 10 * 60000);
+      Homey.ready({ height: 96 });
+    }
+  </script>
+</body>
+</html>
